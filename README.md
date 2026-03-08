@@ -1,47 +1,25 @@
-# Executive Decision OpenClaw Skill
+# Executive Decision (ED) Skill
 
-An OpenClaw skill to interact with the [Executive Decision](https://ed.zeriba.co.uk) task management platform.
+## Overview
+This skill integrates your OpenClaw agent with the **Executive Decision** task management platform. It allows the agent to fetch, create, and manage your tasks via the ED API.
 
 ## Features
-
-- **List Tasks**: Fetch and display your current tasks in a clean terminal table.
-- **Create Tasks**: Add new tasks with titles, descriptions, and priorities directly from OpenClaw.
-- **Encrypted Data Support**: Automatically handles the AES-256-GCM decryption via the API layer.
-
-## Installation
-
-1. Clone this repository into your OpenClaw skills directory:
-   ```bash
-   git clone https://github.com/hayres/executive-decision-skill.git executive-decision
-   ```
-2. Ensure you have the `requests` library installed:
-   ```bash
-   pip install requests
-   ```
+- **List Tasks:** View all current tasks, filtered by status or priority.
+- **Create Tasks:** Quickly add new items to your to-do list.
+- **Status Updates:** Move tasks from 'TODO' to 'IN_PROGRESS' or 'DONE'.
+- **Secure by Design:** All task content is encrypted on the server; only you (and your agent) can decrypt and read them.
 
 ## Configuration
-
-Set the following environment variables in your shell or `~/.bashrc`:
-
-```bash
-export ED_EMAIL="your-email@example.com"
-export ED_PASSWORD="your-secure-password"
-export ED_API_URL="https://ed.zeriba.co.uk/api/v1" # Optional
-```
+The skill requires the following environment variables:
+- `ED_API_URL`: The endpoint of your ED instance (e.g., `https://ed.zeriba.co.uk/api/v1`).
+- `ED_EMAIL`: Your registered account email.
+- `ED_PASSWORD`: Your account password.
 
 ## Usage
+Once installed, your agent can handle requests like:
+- "What's on my to-do list today?"
+- "Add a high-priority task to check the server logs."
+- "Mark the 'Review deck' task as done."
 
-Once installed, OpenClaw can use this skill to:
-
-- "Show me my tasks"
-- "Add a task to complete the executive summary with priority 1"
-- "What is on my to-do list for today?"
-
-## Internal Scripts
-
-- `scripts/list_tasks.py`: Authenticates and lists tasks.
-- `scripts/create_task.py`: Authenticates and creates a new task.
-
-## Security
-
-This skill communicates over HTTPS with the Executive Decision API. Credentials should be stored in environment variables and never committed to version control.
+## Security Notice
+This skill handles sensitive authentication credentials. Ensure your environment variables are stored securely and not exposed in public logs.

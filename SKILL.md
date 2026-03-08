@@ -45,3 +45,7 @@ For more complex operations, you can use `curl` or modify the existing scripts.
 ## Security
 
 Task content is encrypted in the database but automatically decrypted by the API when fetched with a valid token. Ensure your `ED_PASSWORD` is kept secure and not logged.
+
+---
+
+**Developed for Enterprise Scale agility.**
